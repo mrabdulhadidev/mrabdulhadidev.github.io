@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "year": "2022",
+      "title": "Foundations",
+      "text": "Matriculation completed at FG Public School."
+    },
+    {
+      "year": "2023",
+      "title": "First complete product",
+      "text": "Built, tested and deployed a bot that answers questions, does calculations and pulls in live data, entirely on my own."
+    },
+    {
+      "year": "2024",
+      "title": "A tool for a working business",
+      "text": "Completed Intermediate at Fazaia. Built a farm management system with live totals and automatic profit and loss reports."
+    },
+    {
+      "year": "2025",
+      "title": "AI that works offline",
+      "text": "Shipped a finance app whose 1.5-billion-parameter AI runs fully on the device, after redesigning its extraction pipeline in native Kotlin."
+    },
+    {
+      "year": "2025 - 2026",
+      "title": "A five-platform system",
+      "text": "Architected a marketplace with four user roles, 47 screens and 19 tables, real-time sync, load-testing to 10,000+ users and its own brand identity."
+    },
+    {
+      "year": "2026",
+      "title": "Certified",
+      "text": "Python (Kaggle, June). Microsoft Learn, IBM SkillsBuild, and job simulations with J.P. Morgan and Deloitte (July)."
+    },
+    {
+      "year": "Author",
+      "title": "Python for AI Engineers",
+      "text": "A beginner-to-intermediate Python book, written to make technology education open to every student."
+    },
+    {
+      "year": "Now",
+      "title": "Studying and exploring",
+      "text": "BBA in progress at WCA, Wah College of Accounts. Exploring programming-language and compiler foundations for AI."
+    }
+  ]
+}

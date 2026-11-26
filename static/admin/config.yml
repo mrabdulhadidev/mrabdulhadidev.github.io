@@ -1,0 +1,93 @@
+# Sveltia CMS. EDIT repo: so it matches your real "owner/repo".
+backend:
+  name: github
+  repo: mrabdulhadidev/mrabdulhadidev.github.io
+  branch: main
+
+media_folder: static/assets/img/work
+public_folder: /assets/img/work
+
+collections:
+  - name: pages
+    label: Website text
+    files:
+      - label: Main text and prices
+        name: site
+        file: content/site.json
+        format: json
+        fields:
+          - { label: Availability line, name: availability, widget: string }
+          - { label: Headline, name: headline, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Role, name: role, widget: string }
+          - { label: Pricing line, name: pricing_line, widget: text }
+          - { label: Timeline line, name: timeline_line, widget: text }
+      - label: Ecosystem (layers, scenarios, steps, proof, FAQ)
+        name: ecosystem
+        file: content/ecosystem.json
+        format: json
+        fields:
+          - label: Layers
+            name: layers
+            widget: list
+            fields:
+              - { label: Number (01, 02 ...), name: code, widget: string }
+              - { label: Short name (on the map), name: short, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: One-line lead, name: lead, widget: string }
+              - { label: What you get, name: gets, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: How it connects, name: connects, widget: text }
+          - label: Scenarios (what a visitor might want to build)
+            name: scenarios
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Layer numbers used (1 to 6), name: layers, widget: list, field: { label: Layer, name: item, widget: number, value_type: int } }
+              - { label: Summary, name: summary, widget: text }
+          - label: Process steps
+            name: steps
+            widget: list
+            fields:
+              - { label: Title, name: t, widget: string }
+              - { label: Description, name: d, widget: text }
+          - label: Numbers (only real, provable ones)
+            name: proof
+            widget: list
+            fields:
+              - { label: Value, name: value, widget: number, value_type: int }
+              - { label: Suffix (for example +), name: suffix, widget: string, required: false }
+              - { label: Label, name: label, widget: string }
+          - label: Questions and answers
+            name: faq
+            widget: list
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+      - label: Journey timeline
+        name: journey
+        file: content/journey.json
+        format: json
+        fields:
+          - label: Items
+            name: items
+            widget: list
+            fields:
+              - { label: Year or label, name: year, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+
+  - name: work
+    label: Selected work (optional section)
+    folder: content/work
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Status, name: status, widget: select, options: [published, draft], default: published, hint: "The whole 'Recent work' section appears only when at least one item is published." }
+      - { label: Title, name: title, widget: string }
+      - { label: Order (1 = first), name: order, widget: number, value_type: int, default: 10 }
+      - { label: Year, name: year, widget: string, required: false }
+      - { label: Description, name: text, widget: text }
+      - { label: Link, name: link, widget: string, required: false }

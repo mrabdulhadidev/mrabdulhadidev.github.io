@@ -1,0 +1,54 @@
+name: Build and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fetch animation library, 3D library and fonts (self-hosted copies, pinned versions)
+        run: |
+          set -e
+          npm install --prefix /tmp/v gsap@3.12.5 three@0.160.0 @fontsource/syne @fontsource/instrument-sans @fontsource/jetbrains-mono
+          V=/tmp/v/node_modules
+          mkdir -p static/assets/vendor static/assets/fonts
+          cp $V/gsap/dist/gsap.min.js $V/gsap/dist/ScrollTrigger.min.js static/assets/vendor/
+          cp $V/three/build/three.module.min.js static/assets/vendor/ || cp $V/three/build/three.module.js static/assets/vendor/three.module.min.js
+          F=$V/@fontsource
+          cp $F/syne/files/syne-latin-700-normal.woff2 static/assets/fonts/syne-700.woff2 || true
+          cp $F/syne/files/syne-latin-800-normal.woff2 static/assets/fonts/syne-800.woff2 || true
+          for w in 400 500 600; do cp $F/instrument-sans/files/instrument-sans-latin-$w-normal.woff2 static/assets/fonts/instrument-sans-$w.woff2 || true; done
+          for w in 400 500; do cp $F/jetbrains-mono/files/jetbrains-mono-latin-$w-normal.woff2 static/assets/fonts/jetbrains-mono-$w.woff2 || true; done
+          test -f static/assets/vendor/gsap.min.js
+          test -f static/assets/vendor/three.module.min.js
+          ls static/assets/vendor static/assets/fonts
+      - name: Build site (also checks every internal link)
+        run: python build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

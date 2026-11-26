@@ -1,0 +1,210 @@
+{
+  "layers": [
+    {
+      "code": "01",
+      "short": "Brand",
+      "title": "Discovery and brand",
+      "lead": "I start with your real problem, not a feature list.",
+      "gets": [
+        "A clear scope and one fixed quote before any work begins",
+        "A clickable mockup, so you approve something you can see",
+        "UI and UX design that matches how your people actually work",
+        "Logo, typography and colour system when you need a brand too"
+      ],
+      "connects": "Everything below is built from this layer, so the database, the app and the brand all describe the same product."
+    },
+    {
+      "code": "02",
+      "short": "Data",
+      "title": "Data and storage",
+      "lead": "The database is designed around your real workflow.",
+      "gets": [
+        "SQLite for apps that must work on the device, PostgreSQL for shared systems",
+        "Schemas that grow with you, with versioned changes so user data survives app updates",
+        "Automated backups and full audit logging for systems that need them"
+      ],
+      "connects": "The backend and the apps both read from this layer, so a number is the same everywhere you see it."
+    },
+    {
+      "code": "03",
+      "short": "Backend",
+      "title": "Backend and APIs",
+      "lead": "The engine that keeps every screen and every user in sync.",
+      "gets": [
+        "Python services and REST APIs",
+        "Sign-in, file storage and real-time updates (Supabase Auth, Storage and Realtime)",
+        "Live order and chat sync with sub-100ms broadcast latency",
+        "Manual payment verification, disputes and refund flows for marketplaces"
+      ],
+      "connects": "Apps, bots and AI features all talk to this layer instead of each other, which keeps the system simple to extend."
+    },
+    {
+      "code": "04",
+      "short": "Apps",
+      "title": "Apps on every screen",
+      "lead": "One codebase, every device your customers use.",
+      "gets": [
+        "Flutter and Dart apps for Android, iOS, Windows, macOS and the web",
+        "Native Android (Kotlin) when a feature needs it",
+        "Role-based screens: customer, staff, owner and admin each see what they need"
+      ],
+      "connects": "The apps are the face of the system. They sit on top of the backend and data layers you just saw."
+    },
+    {
+      "code": "05",
+      "short": "AI",
+      "title": "AI and automation",
+      "lead": "Smart features that fit the job, online or offline.",
+      "gets": [
+        "On-device AI models that run with no internet and no monthly AI bill (llama.cpp)",
+        "Generative AI features and careful prompt engineering",
+        "Bots and automation in Python, including Telegram bots and scheduled tasks",
+        "Data import and parsing, such as CSV and bank statements"
+      ],
+      "connects": "AI and automation plug into the same data and backend, so they work on your real information."
+    },
+    {
+      "code": "06",
+      "short": "Launch",
+      "title": "Launch and care",
+      "lead": "Shipped properly, then looked after.",
+      "gets": [
+        "Automated build and release pipelines (GitHub Actions)",
+        "Load testing before launch, with encrypted connections (TLS 1.2+) and built-in data-protection practices (GDPR-style)",
+        "A handover, a short walkthrough and a support period agreed up front"
+      ],
+      "connects": "This layer wraps everything, so what works on launch day keeps working."
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "Order tracker or marketplace",
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Customers, staff and admins share one live system: orders, payments, tracking and refunds, with a brand to match."
+    },
+    {
+      "label": "Booking system",
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Clients book on their phone, your team sees every slot in real time, and nothing gets double-booked."
+    },
+    {
+      "label": "Offline AI app",
+      "layers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "summary": "A private app whose AI runs on the device, with no internet, no cloud and no monthly AI bill."
+    },
+    {
+      "label": "Business dashboard",
+      "layers": [
+        2,
+        3,
+        4
+      ],
+      "summary": "Your numbers in one live view, with reports you can export and share, instead of scattered paper or spreadsheets."
+    },
+    {
+      "label": "Bot or automation",
+      "layers": [
+        3,
+        5,
+        6
+      ],
+      "summary": "A bot or scheduled workflow that answers, calculates and pulls live data so people stop doing it by hand."
+    },
+    {
+      "label": "Brand and app together",
+      "layers": [
+        1,
+        4,
+        6
+      ],
+      "summary": "An identity and the app that carries it, designed together from the first sketch."
+    }
+  ],
+  "steps": [
+    {
+      "t": "Tell me the problem",
+      "d": "Describe what is slow, manual or broken. One specific problem is the best starting point."
+    },
+    {
+      "t": "Get a fixed quote",
+      "d": "A concrete scope and a single price before anything starts."
+    },
+    {
+      "t": "Approve a clickable mockup",
+      "d": "You click through the product before it is built."
+    },
+    {
+      "t": "I build it in about 3 to 4 weeks",
+      "d": "Progress you can see along the way, not a surprise at the end."
+    },
+    {
+      "t": "Launch and handover",
+      "d": "Handover, a short walkthrough and a support period agreed up front."
+    }
+  ],
+  "proof": [
+    {
+      "value": 47,
+      "suffix": "",
+      "label": "screens in one platform"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "user roles on one system"
+    },
+    {
+      "value": 19,
+      "suffix": "",
+      "label": "database tables designed"
+    },
+    {
+      "value": 10000,
+      "suffix": "+",
+      "label": "concurrent users load-tested"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does it cost?",
+      "a": "Focused apps start around $800 (roughly 8 screens) and scale with the features you actually need. You get a fixed number before anything starts."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Typically 3 to 4 weeks to a working build, starting the same week. A clickable mockup comes first."
+    },
+    {
+      "q": "Who owns the code?",
+      "a": "Ownership and handover are agreed in writing before work starts, so there are no surprises."
+    },
+    {
+      "q": "What happens after launch?",
+      "a": "Every project ends with a handover, a short walkthrough and a support period agreed up front."
+    },
+    {
+      "q": "How does payment work?",
+      "a": "Payment steps are laid out in the fixed quote before any work begins."
+    },
+    {
+      "q": "Can you work with clients outside Pakistan?",
+      "a": "Yes. Work is remote, and we talk over WhatsApp or email."
+    }
+  ]
+}
