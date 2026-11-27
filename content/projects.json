@@ -1,0 +1,101 @@
+{
+  "items": [
+    {
+      "key": "elitra",
+      "name": "Elitra",
+      "kind": "Food and home-kitchen marketplace",
+      "problem_title": "Four kinds of users, one system that must not fall over",
+      "problem": "A marketplace needed customers, restaurants, home kitchens and admins to work on one platform, without it falling over under real traffic.",
+      "built": [
+        "Cart, checkout, manual payment verification and live status tracking",
+        "Disputes and refunds with a per-customer refund wallet",
+        "Real-time order sync with sub-100ms broadcast latency",
+        "The complete brand identity, from logo to colour system"
+      ],
+      "changed": [
+        "Everyone sees the same order, live",
+        "Payments, disputes and refunds live in one place",
+        "Load-tested to 10,000+ concurrent users",
+        "One consistent brand on every screen"
+      ],
+      "layers": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "cta": "Hi Abdul, I want a marketplace or ordering system like Elitra. Here is my idea: "
+    },
+    {
+      "key": "elice",
+      "name": "Elice",
+      "kind": "Finance app with AI that works offline",
+      "problem_title": "An AI assistant that never needs the internet",
+      "problem": "A personal and business finance app had to work with no connection at all, including its AI assistant, so private financial data never leaves the phone.",
+      "built": [
+        "A 1.5-billion-parameter AI model running fully on the device",
+        "CSV and bank statement import",
+        "Expenses, investments, loans, savings goals, business ledger and tax estimate",
+        "Seven local database tables that survive app updates"
+      ],
+      "changed": [
+        "Private: data stays on the device",
+        "Works anywhere, even with no signal",
+        "No monthly AI bill"
+      ],
+      "layers": [
+        2,
+        4,
+        5
+      ],
+      "cta": "Hi Abdul, I want an app that works offline with AI, like Elice. Here is my idea: "
+    },
+    {
+      "key": "mcf",
+      "name": "MCF Farm Manager",
+      "kind": "Cattle farm management app",
+      "problem_title": "From hand-kept registers to one live dashboard",
+      "problem": "A working cattle farm tracked registries, births and health by hand and needed one clear view of the whole operation.",
+      "built": [
+        "Cattle, birth and health registries",
+        "A live dashboard: total cattle, calves born, net profit or loss",
+        "An 8-category expense tracker feeding an automatic profit and loss report",
+        "PDF export, WhatsApp sharing, daily reminders and five currencies"
+      ],
+      "changed": [
+        "The whole farm at a glance",
+        "Profit and loss without a spreadsheet",
+        "Reports shared straight to WhatsApp"
+      ],
+      "layers": [
+        2,
+        4
+      ],
+      "cta": "Hi Abdul, I want a dashboard or management app for my business, like the farm manager. Here is my idea: "
+    },
+    {
+      "key": "bot",
+      "name": "Telegram Assistant",
+      "kind": "Chat bot with live data",
+      "problem_title": "Answers, maths and live data in one chat",
+      "problem": "A bot built from scratch that answers questions, does calculations and fetches live weather, so people get what they need without leaving the chat.",
+      "built": [
+        "Command handling and structured replies",
+        "Questions and answers, jokes and calculations",
+        "Live weather through an external API",
+        "Built, tested and deployed end to end"
+      ],
+      "changed": [
+        "Answers in one chat, instantly",
+        "Live data through APIs",
+        "A base for business automation"
+      ],
+      "layers": [
+        3,
+        5
+      ],
+      "cta": "Hi Abdul, I want a bot or automation for my business. Here is my idea: "
+    }
+  ]
+}

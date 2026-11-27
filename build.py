@@ -19,11 +19,7 @@ CSP = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.
 site = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
 eco = json.loads((ROOT / "content/ecosystem.json").read_text(encoding="utf-8"))
 journey = json.loads((ROOT / "content/journey.json").read_text(encoding="utf-8"))["items"]
-work = []
-for f in sorted((ROOT / "content/work").glob("*.json")):
-    w = json.loads(f.read_text(encoding="utf-8"))
-    if w.get("status", "published") != "draft": work.append(w)
-work.sort(key=lambda w: w.get("order", 99))
+projects = json.loads((ROOT / "content/projects.json").read_text(encoding="utf-8"))["items"]
 L = eco["layers"]
 
 def ld(o): return '<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False)
@@ -31,7 +27,7 @@ def crumbs(trail): return {"@context": "https://schema.org", "@type": "Breadcrum
     {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
 def ul(items): return "<ul>%s</ul>" % "".join("<li>%s</li>" % esc(i) for i in items)
 
-NAV = [("About", "/#about", "about"), ("Ecosystem", "/#ecosystem", "ecosystem"), ("Journey", "/#journey", "journey"), ("Book", "/book/", "book"), ("Contact", "/#contact", "contact")]
+NAV = [("Work", "/#work", "work"), ("About", "/#about", "about"), ("Ecosystem", "/#ecosystem", "ecosystem"), ("Journey", "/#journey", "journey"), ("Contact", "/#contact", "contact")]
 
 def layout(path, title, desc, body, name, msg=None, schema=(), robots="index,follow", og="website", home=False):
     msg = msg or "Hi Abdul, I found your website and would like to talk about a project."
@@ -78,6 +74,7 @@ def layout(path, title, desc, body, name, msg=None, schema=(), robots="index,fol
 <body data-page="{esc(name)}" data-msg="{esc(msg)}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="world" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
 {extra}<div class="grain" aria-hidden="true"></div>
 <div class="prog" aria-hidden="true"></div>
 <header class="nav" role="banner">
@@ -97,6 +94,7 @@ def layout(path, title, desc, body, name, msg=None, schema=(), robots="index,fol
 <div>&copy; 2026 Abdul Hadi &middot; Faisalabad, Pakistan &middot; <span data-clock>--:--</span> local time</div>
 <nav aria-label="Footer"><a href="/">Home</a><a href="/ecosystem/">How it works</a><a href="/book/">Book</a><a href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram</a><a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy.html">Privacy Policy</a><a href="/cookies.html">Cookie Policy</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
 </div></div></footer>
+<a class="btn primary sticky-cta" data-contact="wa" href="/#contact">Tell me your problem</a>
 </body>
 </html>
 """
@@ -143,15 +141,32 @@ SERVICE = {"@context": "https://schema.org", "@type": "ProfessionalService", "na
     "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "Faisalabad", "addressCountry": "PK"}, "founder": {"@type": "Person", "name": "Abdul Hadi"}}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Abdul Hadi", "url": SITE + "/"}
 
+SIMS = {
+"elitra": '<div class="sim s-elitra"><div class="s-top"><b>Live order</b><span class="chip">Synced to 4 roles</span></div><ol class="stepper"><li><i></i>Cart and checkout</li><li><i></i>Payment verified</li><li><i></i>Preparing</li><li><i></i>On the way</li><li><i></i>Delivered</li></ol><div class="roles4"><span>Customer</span><span>Restaurant</span><span>Home kitchen</span><span>Admin</span></div></div>',
+"elice": '<div class="sim s-elice"><div class="s-top"><b>Elice</b><span class="chip off"><u></u>Offline</span></div><div class="bub me">Import my bank statement</div><div class="bub ai">Done. Sorted into expenses, loans and savings.</div><div class="bub me">How is my spending?</div><div class="bub ai typing"><span></span><span></span><span></span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><p class="foot">Runs on the device. No internet.</p></div>',
+"mcf": '<div class="sim s-mcf"><div class="s-top"><b>Farm dashboard</b><span class="chip">Live</span></div><div class="cards3"><div><span>Total cattle</span><i></i></div><div><span>Calves born</span><i></i></div><div><span>Net result</span><i></i></div></div><p class="mini">8 expense categories</p><div class="hbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="acts"><span>Export PDF</span><span>Share on WhatsApp</span></div></div>',
+"bot": '<div class="sim s-bot"><div class="s-top"><b>Assistant</b><span class="chip">online</span></div><div class="bub me">/weather</div><div class="bub ai">Live weather, fetched just now.</div><div class="bub me">12 * 7</div><div class="bub ai">84</div><div class="bub me">/joke</div><div class="bub ai">A joke, delivered.</div></div>'}
+
+def band(text, btn, msg):
+    return '<div class="wrap"><div class="band" data-r><p>%s</p><a class="btn primary mag" data-contact="wa" data-msg="%s" href="/#contact">%s</a></div></div>' % (esc(text), esc(msg), esc(btn))
+
+def projects_html():
+    tabs = "".join('<button class="ptab" role="tab" id="pt-%s" aria-controls="proj-%s" aria-selected="false" type="button"><b>%s</b><span>%s</span></button>' % (p["key"], p["key"], esc(p["name"]), esc(p["kind"])) for p in projects)
+    arts = ""
+    for p in projects:
+        chips = "".join("<li>%s</li>" % esc(L[i - 1]["short"]) for i in p["layers"] if 0 < i <= len(L))
+        arts += f"""<article class="proj" id="proj-{p['key']}" role="tabpanel" aria-labelledby="pt-{p['key']}">
+<div class="proj-stage"><div class="dev" role="img" aria-label="Illustrative walkthrough of {esc(p['name'])}"><div class="notch"></div><div class="screen">{SIMS.get(p['key'], '')}</div></div><p class="note mono">Illustrative walkthrough, not a screen recording</p></div>
+<div class="proj-body"><p class="mono">{esc(p['kind'])}</p><h3>{esc(p['problem_title'])}</h3><p class="lead">{esc(p['problem'])}</p>
+<div class="two-col"><div><p class="mono">What I built</p>{ul(p['built'])}</div><div><p class="mono">What it changed</p>{ul(p['changed'])}</div></div>
+<p class="mono">Layers it used</p><ul class="chips">{chips}</ul>
+<div class="cta-row"><a class="btn primary" data-contact="wa" data-msg="{esc(p['cta'])}" href="/#contact">Build something like this</a><a class="btn" data-contact="wa" data-msg="Hi Abdul, can I see a live walkthrough of {esc(p['name'])}?" href="/#contact">Ask for a live walkthrough</a></div></div></article>"""
+    return '<div class="ptabs" role="tablist" aria-label="Projects" data-r>%s</div><div class="pstage">%s</div>' % (tabs, arts)
+
 def home():
     roles = "".join("<li>%s</li>" % r for r in ["Python", "Flutter", "Dart", "Android", "APIs", "Automation", "AI / ML"])
-    chips = "".join('<button class="sc" type="button" aria-pressed="false" data-layers="%s" data-sum="%s">%s</button>' % (",".join(map(str, s["layers"])), esc(s["summary"]), esc(s["label"])) for s in eco["scenarios"])
+    chips = "".join('<button class="sc" type="button" aria-pressed="false" data-layers="%s" data-sum="%s" data-label="%s">%s</button>' % (",".join(map(str, s["layers"])), esc(s["summary"]), esc(s["label"]), esc(s["label"])) for s in eco["scenarios"])
     jr = "".join('<article class="jr-card"><span class="y">%s</span><h3>%s</h3><p>%s</p></article>' % (esc(j["year"]), esc(j["title"]), esc(j["text"])) for j in journey)
-    workhtml = ""
-    if work:
-        cards = "".join('<article class="jr-card"><span class="y">%s</span><h3>%s</h3><p>%s</p>%s</article>' % (esc(w.get("year", "")), esc(w["title"]), esc(w.get("text", "")),
-                        ('<p><a href="%s" target="_blank" rel="noopener noreferrer">View</a></p>' % esc(w["link"])) if w.get("link") else "") for w in work)
-        workhtml = '<section class="sec" id="work" data-sec="work" data-state="journey"><div class="wrap"><p class="label mono">Selected work</p><h2 class="split">Recent work</h2><div class="cols-work">%s</div></div></section>' % cards
     body = f"""
 <section class="sec hero" id="top" data-sec="top" data-state="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
@@ -159,7 +174,7 @@ def home():
 <h1 class="split">{esc(site['headline'])}</h1>
 <p class="lede" data-r>{esc(site['intro'])}</p>
 <ul class="roles mono" data-r aria-label="Specialities">{roles}</ul>
-<div class="cta-row" data-r><a class="btn primary mag" data-contact="wa" data-cursor="Chat" href="/#contact">Start a project</a><a class="btn mag" href="#ecosystem" data-cursor="Explore">See how it works</a></div>
+<div class="cta-row" data-r><a class="btn primary mag" data-contact="wa" data-cursor="Chat" href="/#contact">Tell me your problem</a><a class="btn mag" href="#work" data-cursor="Explore">See what I solved</a></div>
 </div>
 <figure class="portrait"><picture><source media="(max-width: 900px)" srcset="/assets/img/portrait-sm.webp"><img src="/assets/img/portrait.webp" width="860" height="1269" alt="Portrait of Abdul Hadi in a dark suit, looking to the side" fetchpriority="high"></picture>
 <figcaption class="tag"><b>Abdul Hadi</b><span class="mono">{esc(site['role'])}</span></figcaption></figure>
@@ -167,8 +182,15 @@ def home():
 <div class="hud mono" aria-hidden="true"><span>31.45&deg; N, 73.14&deg; E &middot; Faisalabad, PK</span><span><span data-clock>--:--</span> PKT</span></div>
 </section>
 
+<section class="sec" id="work" data-sec="work" data-state="about"><div class="wrap">
+<p class="label mono" data-r>01 / Work</p>
+<h2 class="split">Real problems, solved end to end</h2>
+<p class="intro" data-r>Pick a project to see the problem it solved and how it works. Every one was designed, built and shipped by me.</p>
+{projects_html()}
+</div>{band("Have a problem like one of these?", "Tell me your problem", "Hi Abdul, I looked at your work and I have a problem to solve. Here it is: ")}</section>
+
 <section class="sec" id="about" data-sec="about" data-state="about"><div class="wrap">
-<p class="label mono" data-r>01 / About</p>
+<p class="label mono" data-r>02 / About</p>
 <p class="lit">I am Abdul Hadi, a software and AI developer from Faisalabad, Pakistan. I design the database, write the backend, build the apps and shape the brand, so the whole product comes from one mind and nothing gets lost between teams. Python, Flutter, APIs, automation and on-device AI are the tools. A business that runs better is the point.</p>
 <div class="dossier" data-r>
 <div class="tabs" role="tablist" aria-label="About me">
@@ -185,23 +207,24 @@ def home():
 </div></div></div></section>
 
 <section class="sec" id="ecosystem" data-sec="ecosystem" data-state="eco"><div class="wrap">
-<p class="label mono" data-r>02 / The ecosystem</p>
+<p class="label mono" data-r>03 / The ecosystem</p>
 <div class="eco-head"><h2 class="split">One developer. Six connected layers.</h2>
 <p data-r>When you ask me for a product, you do not get a loose piece of code. You step into a connected system. I design every layer together, so each one fits the next. Choose what you want to build and watch which layers it uses.</p></div>
 <div class="sc-row" data-r role="group" aria-label="What do you want to build?">{chips}</div>
 <p class="sc-sum" id="sc-sum" aria-live="polite">Pick what you want to build and watch which layers light up.</p>
+<p><a id="sc-cta" class="btn primary sm" data-contact="wa" href="/#contact" hidden>Start this project</a></p>
 <div class="eco"><div data-cursor="Explore">{eco_map()}</div>
 <div class="panels" aria-live="polite">{panels()}</div></div>
 {steps_html()}
 {proof_html()}
 <p class="more" data-r><a class="btn mag" href="/ecosystem/">Read the full walkthrough</a></p>
-</div></section>
+</div>{band("Not sure which layers you need?", "Tell me your problem", "Hi Abdul, I am not sure what I need. Here is my problem: ")}</section>
 
-<section class="sec jr" id="journey" data-sec="journey" data-state="journey"><div class="wrap jr-head"><p class="label mono" data-r>03 / Journey</p><h2 class="split">How I got here</h2></div>
+<section class="sec jr" id="journey" data-sec="journey" data-state="journey"><div class="wrap jr-head"><p class="label mono" data-r>04 / Journey</p><h2 class="split">How I got here</h2></div>
 <div class="jr-pin"><div class="jr-track">{jr}</div><div class="jr-line" aria-hidden="true"><i></i></div></div></section>
-{workhtml}
+
 <section class="sec" id="contact" data-sec="contact" data-state="contact"><div class="wrap">
-<p class="label mono" data-r>04 / Contact</p>
+<p class="label mono" data-r>05 / Contact</p>
 <h2 class="split big">Let us build your system.</h2>
 <div class="rows" data-r>
 <a class="crow" data-contact="wa" data-cursor="Chat" href="/#contact"><span>WhatsApp</span><span class="m">Fastest reply</span><i class="go"></i></a>
@@ -210,12 +233,12 @@ def home():
 <a class="crow" href="{GITHUB}" target="_blank" rel="noopener noreferrer" data-cursor="Open"><span>GitHub</span><span class="m">teamchama23-sys</span><i class="go"></i></a>
 </div>
 <div class="cta-row" data-r><button class="btn mag" type="button" data-copy><span class="lab">Copy email</span></button><a class="btn mag" data-contact="tel" href="/#contact">Call</a></div>
-<div class="brief" data-r><div><h3>What to send me</h3><ol><li>The problem you want solved, in your own words.</li><li>Who will use it, and on which devices.</li><li>Your deadline and a rough budget.</li></ol></div>
-<div><h3>What happens next</h3><p>{esc(site['pricing_line'])}</p><p>{esc(site['timeline_line'])}</p></div></div>
+<div class="brief" data-r><div><h3>What to send me</h3><ol><li>The problem you want solved, in your own words.</li><li>Who will use it, and on which devices.</li><li>Your deadline, if you have one.</li></ol></div>
+<div><h3>What happens next</h3><p>{esc(site['next_line'])}</p><p>{esc(site['timeline_line'])}</p></div></div>
 </div></section>
 """
     return layout("/", "Abdul Hadi | Software & AI Developer in Faisalabad (Python, Flutter, APIs)",
-        "Abdul Hadi is a software and AI developer in Faisalabad, Pakistan. Python, Flutter, APIs, automation and offline AI: a full development ecosystem from design to launch.",
+        "Abdul Hadi is a software and AI developer in Faisalabad, Pakistan. Python, Flutter, APIs, automation and offline AI: real problems solved end to end, from design to launch.",
         body, "Home", schema=[PERSON, SERVICE, WEBSITE], home=True)
 
 def eco_page():

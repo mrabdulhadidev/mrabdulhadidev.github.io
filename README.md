@@ -12,7 +12,7 @@ The Action also downloads GSAP, Three.js and the fonts (pinned versions) and ser
 5. After it is green, delete the old root files: index.html, sitemap.xml, robots.txt, privacy.html, cookies.html, cookie-consent.js, google474f14c0a4411099.html (the new ones live in `static/`).
 
 ## Edit your content (no code)
-- Admin: https://mrabdulhadidev.github.io/admin/ (sign in with GitHub). Edit text, layers, scenarios, journey, FAQ, prices. "Selected work" only appears when you publish at least one item.
+- Admin: https://mrabdulhadidev.github.io/admin/ (sign in with GitHub). Edit text, projects, layers, scenarios, journey and FAQ.
 - Or edit the JSON files in `content/` directly on github.com (pencil icon).
 - Policy text: `content/pages/privacy.html` and `cookies.html`.
 

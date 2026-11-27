@@ -22,6 +22,7 @@ collections:
           - { label: Role, name: role, widget: string }
           - { label: Pricing line, name: pricing_line, widget: text }
           - { label: Timeline line, name: timeline_line, widget: text }
+          - { label: 'What happens next (contact section)', name: next_line, widget: text }
       - label: Ecosystem (layers, scenarios, steps, proof, FAQ)
         name: ecosystem
         file: content/ecosystem.json
@@ -75,19 +76,21 @@ collections:
               - { label: Year or label, name: year, widget: string }
               - { label: Title, name: title, widget: string }
               - { label: Text, name: text, widget: text }
-
-  - name: work
-    label: Selected work (optional section)
-    folder: content/work
-    create: true
-    extension: json
-    format: json
-    slug: "{{slug}}"
-    summary: "{{title}}"
-    fields:
-      - { label: Status, name: status, widget: select, options: [published, draft], default: published, hint: "The whole 'Recent work' section appears only when at least one item is published." }
-      - { label: Title, name: title, widget: string }
-      - { label: Order (1 = first), name: order, widget: number, value_type: int, default: 10 }
-      - { label: Year, name: year, widget: string, required: false }
-      - { label: Description, name: text, widget: text }
-      - { label: Link, name: link, widget: string, required: false }
+      - label: Projects (problems solved)
+        name: projects
+        file: content/projects.json
+        format: json
+        fields:
+          - label: Projects
+            name: items
+            widget: list
+            fields:
+              - { label: Key (short id, no spaces; elitra, elice, mcf or bot keep the animated preview), name: key, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Kind (one line), name: kind, widget: string }
+              - { label: The problem (short title), name: problem_title, widget: string }
+              - { label: The problem (sentence), name: problem, widget: text }
+              - { label: What I built, name: built, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: What it changed, name: changed, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: Layers used (numbers 1 to 6), name: layers, widget: list, field: { label: Layer, name: item, widget: number, value_type: int } }
+              - { label: WhatsApp message for Build something like this, name: cta, widget: string }

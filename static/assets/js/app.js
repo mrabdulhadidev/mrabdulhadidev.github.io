@@ -14,17 +14,18 @@
   function states() {
     var m = isMobile();
     return {
-      hero: { x: m ? 0 : 3.1, y: m ? 1.9 : 0.1, z: 0, s: m ? 0.8 : 1.25, spread: 0.2, o: 1 },
-      about: { x: m ? 0 : -3.8, y: m ? 2.4 : 0.2, z: -1.5, s: m ? 0.6 : 0.85, spread: 0.1, o: 0.55 },
-      eco: { x: m ? 0 : 4.2, y: m ? 3.0 : 0, z: -2.2, s: m ? 0.6 : 1.0, spread: 1, o: 0.7 },
-      journey: { x: 0, y: m ? 3.2 : 2.6, z: -4.5, s: 0.7, spread: 0.45, o: 0.4 },
-      contact: { x: 0, y: m ? 1.8 : 0.6, z: 0.5, s: m ? 0.8 : 1.1, spread: 0.6, o: 0.85 }
+      hero: { x: m ? 0 : 3.1, y: m ? 1.9 : 0.1, z: 0, s: m ? 0.8 : 1.25, spread: 0.2, o: 0.55 },
+      about: { x: m ? 0 : -3.8, y: m ? 2.4 : 0.2, z: -1.5, s: m ? 0.6 : 0.85, spread: 0.1, o: 0.22 },
+      eco: { x: m ? 0 : 4.2, y: m ? 3.0 : 0, z: -2.2, s: m ? 0.6 : 1.0, spread: 1, o: 0.3 },
+      journey: { x: 0, y: m ? 3.2 : 2.6, z: -4.5, s: 0.7, spread: 0.45, o: 0.2 },
+      contact: { x: 0, y: m ? 1.8 : 0.6, z: 0.5, s: m ? 0.8 : 1.1, spread: 0.6, o: 0.4 }
     };
   }
 
   /* ---------- contact links (built here so the number and email are not plain text in the HTML) ---------- */
   var WA = ['92', '337', '9045650'].join('');
   var EM = ['mr.abdul.hadi.dev', 'gmail.com'].join('@');
+  window.__wa = function (msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
   function contacts() {
     var pageMsg = body.getAttribute('data-msg') || 'Hi Abdul, I found your website and would like to talk about a project.';
     var pageName = body.getAttribute('data-page') || 'Website';
@@ -118,9 +119,26 @@
     pick(0);
   }
 
+  /* ---------- projects ---------- */
+  function projects() {
+    var tabs = $$('.ptab'), panels = $$('.proj'); if (!tabs.length) return;
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; if (k === i && focus) t.focus(); });
+      panels.forEach(function (p, k) { p.hidden = k !== i; });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(0);
+  }
+
   /* ---------- ecosystem map ---------- */
   function ecosystem() {
-    var nodes = $$('.node'), panels = $$('.panel'), chips = $$('.sc'), lines = $$('.ln'), sum = $('#sc-sum');
+    var nodes = $$('.node'), panels = $$('.panel'), chips = $$('.sc'), lines = $$('.ln'), sum = $('#sc-sum'), cta = $('#sc-cta');
     if (!nodes.length) return;
     S.n = nodes.length;
     function select(i) {
@@ -144,10 +162,11 @@
       c.addEventListener('click', function () {
         var was = c.getAttribute('aria-pressed') === 'true';
         chips.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
-        if (was) { lit([]); if (sum) sum.textContent = 'Pick what you want to build and watch which layers light up.'; return; }
+        if (was) { lit([]); if (cta) cta.hidden = true; if (sum) sum.textContent = 'Pick what you want to build and watch which layers light up.'; return; }
         c.setAttribute('aria-pressed', 'true');
         var layers = c.getAttribute('data-layers').split(',').map(Number);
         lit(layers); if (sum) sum.textContent = c.getAttribute('data-sum'); select(layers[0] - 1);
+        if (cta) { cta.hidden = false; cta.href = window.__wa('Hi Abdul, I want to build: ' + c.getAttribute('data-label') + '. Here is my idea: '); cta.target = '_blank'; cta.rel = 'noopener noreferrer'; }
       });
     });
     select(0);
@@ -293,7 +312,7 @@
   }
 
   function init() {
-    contacts(); clock(); nav(); dossier(); ecosystem();
+    contacts(); clock(); nav(); dossier(); projects(); ecosystem();
     var hasHome = !!$('#top');
     if (!reduce && window.gsap && window.ScrollTrigger && hasHome) {
       try { animate(); }

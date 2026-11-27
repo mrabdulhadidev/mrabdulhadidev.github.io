@@ -17,9 +17,9 @@ export function start(canvas, S, opts) {
   // core
   var core = new THREE.Group(); root.add(core);
   var shell = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.5, 1)),
-    new THREE.LineBasicMaterial({ color: ION, transparent: true, opacity: 0.5 }));
+    new THREE.LineBasicMaterial({ color: ION, transparent: true, opacity: 0.32 }));
   var inner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 0),
-    new THREE.MeshBasicMaterial({ color: ION, wireframe: true, transparent: true, opacity: 0.9 }));
+    new THREE.MeshBasicMaterial({ color: ION, wireframe: true, transparent: true, opacity: 0.5 }));
   var heart = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), new THREE.MeshBasicMaterial({ color: EMBER }));
   core.add(shell, inner, heart);
 
@@ -32,12 +32,12 @@ export function start(canvas, S, opts) {
     var s = { mesh: m, a: (i / N) * Math.PI * 2, r: 2.5 + (i % 3) * 0.35, sp: 0.18 + (i % 4) * 0.045, tilt: tilt, k: 1 };
     sats.push(s); root.add(m);
     var pts = []; for (var j = 0; j <= 64; j++) { var t = (j / 64) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(t), 0, Math.sin(t))); }
-    var ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x6b8fb8, transparent: true, opacity: 0.16 }));
+    var ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x6b8fb8, transparent: true, opacity: 0.1 }));
     ring.rotation.z = tilt; rings.push({ line: ring, r: s.r }); root.add(ring);
   }
   var linkGeo = new THREE.BufferGeometry();
   var linkPos = new Float32Array(N * 6); linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3));
-  var links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: ION, transparent: true, opacity: 0.28 }));
+  var links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: ION, transparent: true, opacity: 0.16 }));
   root.add(links);
 
   // particles
@@ -47,7 +47,7 @@ export function start(canvas, S, opts) {
     pp[p * 3] = rad * Math.sin(ph) * Math.cos(th); pp[p * 3 + 1] = rad * Math.sin(ph) * Math.sin(th) * 0.7; pp[p * 3 + 2] = rad * Math.cos(ph) - 2;
   }
   var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
-  var dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x8fdfff, size: mobile ? 0.04 : 0.032, transparent: true, opacity: 0.65, depthWrite: false, blending: THREE.AdditiveBlending }));
+  var dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x8fdfff, size: mobile ? 0.034 : 0.026, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(dust);
 
   var W = 0, H = 0;
